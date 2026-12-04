@@ -1,0 +1,3 @@
+numpy>=1.22
+pygame>=2.1
+numba>=0.56    # optional: compiles the physics (much faster); remove this line to run on plain NumPy
