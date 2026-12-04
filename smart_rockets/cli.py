@@ -11,7 +11,7 @@ from .population import Population, log_line
 
 
 def build_parser():
-    p = argparse.ArgumentParser(prog="main.py", description="Smart Rockets")
+    p = argparse.ArgumentParser(prog="smart-rockets", description="Smart Rockets")
     p.add_argument("--world", default="standard", choices=sorted(WORLDS),
                    help="standard (gravity, drag, obstacle) or empty (none of them)")
     p.add_argument("--seed", type=int, default=None, help="same seed = same run")

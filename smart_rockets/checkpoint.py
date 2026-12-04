@@ -6,7 +6,7 @@ import numpy as np
 
 from .population import Population
 
-DEFAULT_PATH = Path(__file__).resolve().parent.parent / "checkpoints" / "latest.npz"
+DEFAULT_PATH = Path("checkpoints") / "latest.npz"       # in the folder you run from
 
 
 def save(population, path=DEFAULT_PATH):

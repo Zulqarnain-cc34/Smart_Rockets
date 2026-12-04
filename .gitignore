@@ -15,3 +15,7 @@ runs/
 .vscode/
 .idea/
 .DS_Store
+
+# Packaging
+build/
+dist/

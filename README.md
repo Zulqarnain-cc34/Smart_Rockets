@@ -31,12 +31,20 @@ and later generations get there faster and use less fuel.
 
 ## Getting started
 
-Requires Python 3.9 or newer.
+Requires Python 3.9 or newer. Install it with pip straight from GitHub:
+
+```sh
+pip install "smart-rockets[fast] @ git+https://github.com/Zulqarnain-cc34/Smart_Rockets.git"
+smart-rockets
+```
+
+`[fast]` adds Numba for the compiled physics; leave it out to run on plain NumPy.
+`python -m smart_rockets` works too. Or work on a clone:
 
 ```sh
 git clone https://github.com/Zulqarnain-cc34/Smart_Rockets.git
 cd Smart_Rockets
-pip install -r requirements.txt
+pip install -e ".[dev]"
 python main.py
 ```
 
@@ -53,14 +61,14 @@ A window opens and replays every generation as it is flown.
 ### More ways to run it
 
 ```sh
-python main.py --resume                     # continue from checkpoints/latest.npz
-python main.py --headless --gens 200        # no window, one log line per generation
-python main.py --world empty                # no gravity, drag or obstacle
-python main.py --moving-target 150          # the target swings left and right
-python main.py --random-start               # a new launch position every generation
-python main.py --no-novelty                 # pick parents by fitness only
-python main.py --populations 30 --gens 150  # 30 independent runs at once, saved to runs/batch.json
-python main.py --help                       # all options
+smart-rockets --resume                     # continue from checkpoints/latest.npz (in the current folder)
+smart-rockets --headless --gens 200        # no window, one log line per generation
+smart-rockets --world empty                # no gravity, drag or obstacle
+smart-rockets --moving-target 150          # the target swings left and right
+smart-rockets --random-start               # a new launch position every generation
+smart-rockets --no-novelty                 # pick parents by fitness only
+smart-rockets --populations 30 --gens 150  # 30 independent runs at once, saved to runs/batch.json
+smart-rockets --help                       # all options
 ```
 
 The same `--seed` always gives exactly the same run, and a resumed run continues exactly
@@ -126,9 +134,11 @@ smart_rockets/
     qd.py            MAP-Elites
     checkpoint.py    save and resume
     render.py        pygame window
-    cli.py           command-line options
+    cli.py           command-line options (the smart-rockets command)
+    assets/          sprite used by the window
 tests/               pytest suite
-assets/              sprite used by the window
+tools/               make the demo video and GIF
+pyproject.toml       package settings (pip install)
 media/               demo video, GIF, screenshot and figures
 docs/                presentation (PDF and PowerPoint) and background notes
 ```
@@ -136,7 +146,7 @@ docs/                presentation (PDF and PowerPoint) and background notes
 ## Tests
 
 ```sh
-pip install pytest
+pip install -e ".[dev]"
 pytest
 ```
 

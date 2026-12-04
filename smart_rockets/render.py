@@ -10,7 +10,7 @@ from . import checkpoint
 from .config import CRASHED, FLYING, HEIGHT, HIT, N_FRAMES, ROCKET_SIZE, TARGET_RADIUS, WIDTH
 from .physics import target_at
 
-ASSETS = Path(__file__).resolve().parent.parent / "assets"
+ASSETS = Path(__file__).resolve().parent / "assets"
 
 BACKGROUND = (12, 14, 20)
 OBSTACLE_COLOUR = (120, 120, 130)

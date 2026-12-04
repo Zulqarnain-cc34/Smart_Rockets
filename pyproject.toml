@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "smart-rockets"
+version = "1.0.0"
+description = "Rockets that learn to fly around an obstacle with a genetic algorithm and 2D physics"
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Zulqarnain-cc34" }]
+requires-python = ">=3.9"
+dependencies = [
+    "numpy>=1.22",
+    "pygame>=2.1",
+]
+keywords = ["genetic algorithm", "evolution", "simulation", "map-elites", "quality diversity"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+
+[project.optional-dependencies]
+fast = ["numba>=0.56"]            # compiled physics on every CPU core (much faster)
+dev = ["numba>=0.56", "pytest"]
+
+[project.scripts]
+smart-rockets = "smart_rockets.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Zulqarnain-cc34/Smart_Rockets"
+
+[tool.setuptools]
+packages = ["smart_rockets"]
+
+[tool.setuptools.package-data]
+smart_rockets = ["assets/*.png"]

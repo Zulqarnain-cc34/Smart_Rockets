@@ -21,11 +21,13 @@ thrust_command (4 thrusts) per frame.
     thrust_schedules[i, t]     its thrust_command at frame t
     thrust_schedules[i, t, k]  thrust of thruster k at frame t
 """
+__version__ = "1.0.0"
+
 from . import checkpoint
 from .config import WORLDS, Config, make_config
 from .fitness import fitness, novelty, routes
 from .physics import FlightResult, fly
 from .population import Population, log_line
 
-__all__ = ["Config", "make_config", "WORLDS", "FlightResult", "fly", "fitness", "routes",
+__all__ = ["__version__", "Config", "make_config", "WORLDS", "FlightResult", "fly", "fitness", "routes",
            "novelty", "Population", "log_line", "checkpoint"]
